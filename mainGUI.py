@@ -3,6 +3,7 @@ from tkinter import *
 from tkinter import ttk
 import math
 import os
+import sys
 
 from ProjectileMotion import ProjectileMotion
 from ConstantAcceleration import ConstantAcceleration
@@ -12,11 +13,15 @@ from HookesLaw import HookesLaw
 
 root = Tk()
 
-# Physims, version v.0.2
-# What's changed from the first one? Not much, except the fact that the GUI works as it's supposed to.
-# Now that the GUI works, I'm going to actually "make" the simulations
+def resource_path(filename):
+      try:
+            base_path = sys._MEIPASS
+      except AttributeError:
+            base_path = os.path.dirname(os.path.abspath(__file__))
 
-func = moles = dimAnalysis = None
+      return os.path.join(base_path, filename)
+
+# Physims
 
 def launch_ProjectileMotion():
       ProjectileMotion(root)
@@ -54,11 +59,11 @@ mainframe.rowconfigure(1, weight = 1)
 
 # Index 0 = Label, Index 1 = Image path, Index 2 = Launch function
 
-Graphing_Functions = ["Hooke's Law Calculator", "C:/Users/shray/OneDrive/Desktop/Physims/Hooke.png", launch_HookesLaw]
-Projectile_Motion = ["Projectile motion", "C:/Users/shray/OneDrive/Desktop/Physims/Projectiles.png", launch_ProjectileMotion]
-Moles_Calculator = ["Circular Motion", "C:/Users/shray/OneDrive/Desktop/Physims/Circulars.png", launch_CircularMotion]
-Dimensional_Analysis = ["Ohm's Law Calculator", "C:/Users/shray/OneDrive/Desktop/Physims/Ohms.png", launch_OhmsLaw]
-Graphing_ConstantAcceleration = ["Graphing constant acceleration", "C:/Users/shray/OneDrive/Desktop/Physims/ConstantAccel.png", launch_ConstantAcceleration]
+Graphing_Functions = ["Hooke's Law Calculator", "Hooke.png", launch_HookesLaw]
+Projectile_Motion = ["Projectile motion", "Projectiles.png", launch_ProjectileMotion]
+Moles_Calculator = ["Circular Motion", "Circulars.png", launch_CircularMotion]
+Dimensional_Analysis = ["Ohm's Law Calculator", "Ohms.png", launch_OhmsLaw]
+Graphing_ConstantAcceleration = ["Graphing constant acceleration", "ConstantAccel.png", launch_ConstantAcceleration]
 
 # Our master list of simulations
 simulations = [Graphing_Functions, Projectile_Motion, Moles_Calculator, Dimensional_Analysis, Graphing_ConstantAcceleration]
@@ -86,7 +91,7 @@ def pagemaker(presentation):
                   pager.grid(column=(j%2), row=(j//2))
 
                   if k[1] is not None:
-                        image_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), k[1])
+                        image_path = resource_path(k[1])
                         img = PhotoImage(file=image_path)
 
                         image_label = ttk.Label(pager, image=img)
